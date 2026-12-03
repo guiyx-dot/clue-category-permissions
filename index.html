@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>线索管理 · 按分类配置按钮权限 · 需求说明</title>
+  <style>
+    :root { --bg: #f3f5f7; --ink: #1f1f1f; --sub: #595959; --line: #e6e8eb; --teal: #13c2c2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .lead { margin: 8px 0 0; color: var(--sub); }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #fafafa; color: var(--sub); font-weight: 550; }
+    td.item, th.item { white-space: nowrap; width: 72px; }
+    td.cat { white-space: nowrap; font-weight: 650; }
+    .mark { display: inline-block; border-radius: 4px; font-size: 12px; padding: 0 6px; line-height: 20px; background: #fff1f0; color: #cf1322; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { margin-top: 6px; color: var(--sub); font-size: 12px; line-height: 1.5; }
+    .perm { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .perm-head { display: flex; gap: 28px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+    .perm-head b { color: var(--teal); font-weight: 550; border-bottom: 2px solid var(--teal); padding-bottom: 8px; }
+    .group { display: flex; gap: 16px; align-items: flex-start; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; }
+    .group:first-of-type { border-top: 0; }
+    .node { color: var(--teal); white-space: nowrap; min-width: 96px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .check { display: inline-flex; align-items: center; gap: 6px; color: #cf1322; }
+    .box { width: 14px; height: 14px; border-radius: 2px; background: var(--teal); position: relative; flex: none; }
+    .box:after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    ol { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>线索管理 · 按分类配置按钮权限</h1>
+    <p class="lead">会员商户管理后台的线索管理，批量审批、快速线索提报、扫码提报、导出按页签分类各配一颗权限按钮。</p>
+
+    <section class="card">
+      <h2>改动内容</h2>
+      <div class="shots">
+        <figure>
+          <img src="assets/clue-permission/01-permission.png" alt="权限配置里线索管理一行" />
+          <figcaption>数字中台「权限配置 → 会员商户管理后台 → 线索管理」。批量审核、线索快速提报、新车导出和分类勾选混在一行。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/clue-permission/02-list.png" alt="线索管理页签和四个操作" />
+          <figcaption>商户后台「审批管理 / 线索管理」。</figcaption>
+        </figure>
+      </div>
+      <table>
+        <thead><tr><th class="item">项</th><th>现在</th><th>改为</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="item">配置位置</td>
+            <td>数字中台「权限配置 → 会员商户管理后台 → 线索管理」。四个操作和分类勾选混在一行，名称也不统一</td>
+            <td>仍在线索管理下。四个操作按分类拆开，每个分类四颗按钮</td>
+          </tr>
+          <tr>
+            <td class="item">受控按钮</td>
+            <td>批量审批、快速线索提报、扫码提报、导出。线索管理页上现在是整页一套，不区分当前页签</td>
+            <td><span class="mark">按分类</span> 每个分类单独控制。页签上的按钮文案不变</td>
+          </tr>
+          <tr>
+            <td class="item">生效</td>
+            <td>权限配置页已有说明：所有操作都要点保存才生效</td>
+            <td>新按钮沿用。勾选并保存后，该角色在对应分类页签下能看到并使用这个按钮；不勾选则该页签下不显示</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>按钮名称</h2>
+      <p class="lead">前缀用线索管理页签上的名称。事故车佣金按这个例子，其余四个页签同样拼。</p>
+      <table>
+        <thead>
+          <tr><th>分类</th><th>批量审批</th><th>快速线索提报</th><th>扫码提报</th><th>导出</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cat">事故车佣金</td>
+            <td>事故车佣金批量审批</td>
+            <td>事故车佣金快速线索提报</td>
+            <td>事故车佣金扫码提报</td>
+            <td>事故车佣金导出</td>
+          </tr>
+          <tr>
+            <td class="cat">新车权益</td>
+            <td>新车权益批量审批</td>
+            <td>新车权益快速线索提报</td>
+            <td>新车权益扫码提报</td>
+            <td>新车权益导出</td>
+          </tr>
+          <tr>
+            <td class="cat">二手车权益</td>
+            <td>二手车权益批量审批</td>
+            <td>二手车权益快速线索提报</td>
+            <td>二手车权益扫码提报</td>
+            <td>二手车权益导出</td>
+          </tr>
+          <tr>
+            <td class="cat">维修权益</td>
+            <td>维修权益批量审批</td>
+            <td>维修权益快速线索提报</td>
+            <td>维修权益扫码提报</td>
+            <td>维修权益导出</td>
+          </tr>
+          <tr>
+            <td class="cat">会员营销权益</td>
+            <td>会员营销权益批量审批</td>
+            <td>会员营销权益快速线索提报</td>
+            <td>会员营销权益扫码提报</td>
+            <td>会员营销权益导出</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="perm">
+        <div class="perm-head"><span>数字中台</span><b>会员商户管理后台</b><span>灵犀养车管理后台</span><span>电子猴</span></div>
+        <div class="group"><span class="node">线索管理</span><div class="checks"><span class="check"><i class="box"></i>事故车佣金批量审批</span><span class="check"><i class="box"></i>事故车佣金快速线索提报</span><span class="check"><i class="box"></i>事故车佣金扫码提报</span><span class="check"><i class="box"></i>事故车佣金导出</span></div></div>
+        <div class="group"><span class="node"></span><div class="checks"><span class="check"><i class="box"></i>新车权益批量审批</span><span class="check"><i class="box"></i>新车权益快速线索提报</span><span class="check"><i class="box"></i>新车权益扫码提报</span><span class="check"><i class="box"></i>新车权益导出</span></div></div>
+        <div class="group"><span class="node"></span><div class="checks"><span class="check"><i class="box"></i>二手车权益批量审批</span><span class="check"><i class="box"></i>二手车权益快速线索提报</span><span class="check"><i class="box"></i>二手车权益扫码提报</span><span class="check"><i class="box"></i>二手车权益导出</span></div></div>
+        <div class="group"><span class="node"></span><div class="checks"><span class="check"><i class="box"></i>维修权益批量审批</span><span class="check"><i class="box"></i>维修权益快速线索提报</span><span class="check"><i class="box"></i>维修权益扫码提报</span><span class="check"><i class="box"></i>维修权益导出</span></div></div>
+        <div class="group"><span class="node"></span><div class="checks"><span class="check"><i class="box"></i>会员营销权益批量审批</span><span class="check"><i class="box"></i>会员营销权益快速线索提报</span><span class="check"><i class="box"></i>会员营销权益扫码提报</span><span class="check"><i class="box"></i>会员营销权益导出</span></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>待确认</h2>
+      <ol>
+        <li>历史数据：现有角色在线索管理下已经勾过的按钮，先由研发看能否对上新的分类按钮并自动处理。对不上的，由运营手动再配置一遍。</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>
